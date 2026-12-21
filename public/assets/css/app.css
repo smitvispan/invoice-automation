@@ -1,0 +1,226 @@
+:root {
+    --if-sidebar-w: 256px;
+    --if-sidebar-collapsed-w: 72px;
+    --if-bg: #f1f5f9;
+    --if-surface: #ffffff;
+    --if-border: #e2e8f0;
+    --if-text: #0f172a;
+    --if-muted: #64748b;
+    --if-primary: #2563eb;
+    --if-sidebar-bg: #0f172a;
+    --if-sidebar-text: #cbd5e1;
+    --if-sidebar-active: #1e293b;
+}
+
+[data-bs-theme="dark"] {
+    --if-bg: #0b1120;
+    --if-surface: #111827;
+    --if-border: #1f2937;
+    --if-text: #f1f5f9;
+    --if-muted: #94a3b8;
+    --if-sidebar-bg: #090d16;
+}
+
+body {
+    background-color: var(--if-bg);
+    color: var(--if-text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.925rem;
+    -webkit-font-smoothing: antialiased;
+}
+
+.if-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.if-sidebar {
+    width: var(--if-sidebar-w);
+    background: var(--if-sidebar-bg);
+    color: var(--if-sidebar-text);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.2s ease;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1030;
+}
+
+.if-sidebar.collapsed {
+    width: var(--if-sidebar-collapsed-w);
+}
+
+.if-sidebar.collapsed .if-nav-label,
+.if-sidebar.collapsed .if-nav-section,
+.if-sidebar.collapsed .if-brand-text {
+    display: none;
+}
+
+.if-brand {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+}
+
+.if-nav-section {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #64748b;
+    padding: 1rem 1.25rem 0.35rem;
+    font-weight: 600;
+}
+
+.if-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 1.15rem;
+    margin: 0.1rem 0.5rem;
+    border-radius: 0.45rem;
+    color: var(--if-sidebar-text);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: background 0.15s, color 0.15s;
+}
+
+.if-nav-link:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+}
+
+.if-nav-link.active {
+    background: var(--if-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.if-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.if-topbar {
+    background: var(--if-surface);
+    border-bottom: 1px solid var(--if-border);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.if-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.if-card {
+    background: var(--if-surface);
+    border: 1px solid var(--if-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.if-card-hover:hover {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+}
+
+.if-chart-box {
+    position: relative;
+    height: 260px;
+    width: 100%;
+}
+
+.if-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 1025;
+}
+
+.if-sidebar-backdrop.show {
+    display: block;
+}
+
+@media (max-width: 575.98px) {
+    .if-content {
+        padding: 1rem;
+    }
+    .if-topbar {
+        padding: 0.65rem 1rem;
+    }
+    .if-kpi-value {
+        font-size: 1.25rem;
+    }
+}
+
+.if-kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.if-kpi-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.table {
+    font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--if-muted);
+    font-weight: 600;
+    border-bottom-width: 1px;
+}
+
+.if-dropzone {
+    border: 2px dashed var(--if-border);
+    border-radius: 0.75rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.if-dropzone.dragover {
+    border-color: var(--if-primary);
+    background-color: rgba(37, 99, 235, 0.05);
+}
+
+@media (max-width: 991.98px) {
+    .if-sidebar {
+        position: fixed;
+        left: -260px;
+        transition: left 0.2s ease;
+    }
+    .if-sidebar.mobile-open {
+        left: 0;
+    }
+}

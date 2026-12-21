@@ -1,0 +1,9 @@
+.env
+.git
+storage/uploads/*
+storage/invoices/*
+storage/backups/*
+storage/logs/*
+storage/cache/*
+tests/
+vendor/
