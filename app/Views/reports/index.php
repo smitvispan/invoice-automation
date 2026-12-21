@@ -24,7 +24,7 @@
         </div>
         <div class="col-md-2"><label class="form-label small">From</label><input type="date" name="from" class="form-control form-control-sm" value="<?= e($from) ?>"></div>
         <div class="col-md-2"><label class="form-label small">To</label><input type="date" name="to" class="form-control form-control-sm" value="<?= e($to) ?>"></div>
-        <div class="col-md-4 d-flex gap-2">
+        <div class="col-12 col-md-4 d-flex flex-wrap gap-2">
             <button type="submit" class="btn btn-primary btn-sm">Generate</button>
             <a href="<?= e(base_url('reports/export?type=' . urlencode($type) . '&format=csv')) ?>" class="btn btn-outline-secondary btn-sm">CSV</a>
             <a href="<?= e(base_url('reports/export?type=' . urlencode($type) . '&format=xlsx')) ?>" class="btn btn-outline-success btn-sm">Excel</a>

@@ -32,7 +32,7 @@
 <div class="row g-3">
     <div class="col-lg-8">
         <div class="if-card p-2 bg-body-secondary">
-            <iframe srcdoc="<?= e($previewHtml) ?>" title="Invoice Preview" style="width:100%; height:960px; border:none; background:#ffffff; border-radius:0.5rem; box-shadow:0 4px 16px rgba(15,23,42,0.08);"></iframe>
+            <iframe srcdoc="<?= e($previewHtml) ?>" title="Invoice Preview" class="if-invoice-frame"></iframe>
         </div>
     </div>
     <div class="col-lg-4">

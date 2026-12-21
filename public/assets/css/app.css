@@ -27,6 +27,20 @@ body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 0.925rem;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+.if-invoice-frame {
+    width: 100%;
+    height: 960px;
+    border: none;
+    background: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
 }
 
 .if-shell {
@@ -160,13 +174,22 @@ body {
 
 @media (max-width: 575.98px) {
     .if-content {
-        padding: 1rem;
+        padding: 0.85rem;
     }
     .if-topbar {
-        padding: 0.65rem 1rem;
+        padding: 0.6rem 0.85rem;
+    }
+    .if-card.p-4 {
+        padding: 1rem !important;
     }
     .if-kpi-value {
         font-size: 1.25rem;
+    }
+    .if-chart-box {
+        height: 220px;
+    }
+    .if-invoice-frame {
+        height: 540px;
     }
 }
 

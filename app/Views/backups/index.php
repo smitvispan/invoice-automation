@@ -32,7 +32,7 @@
                     <td><?= number_format((float)$b['file_size_bytes'] / 1024, 1) ?> KB</td>
                     <td><code class="small"><?= e(substr($b['sha256_hash'], 0, 16)) ?>...</code></td>
                     <td><?= e(DateHelper::toLocal($b['created_at'])) ?></td>
-                    <td class="d-flex gap-1">
+                    <td class="d-flex flex-wrap gap-1">
                         <a href="<?= e(base_url('backups/download/' . $b['id'])) ?>" class="btn btn-sm btn-outline-primary">Download</a>
                         <form method="POST" action="<?= e(base_url('backups/verify/' . $b['id'])) ?>">
                             <?= \App\Helpers\Security::csrfField() ?>

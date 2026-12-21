@@ -86,13 +86,13 @@ $isActive = static function (string $prefix) use ($currentUri): string {
 
     <div class="if-main">
         <header class="if-topbar">
-            <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-sm btn-outline-secondary" id="sidebarToggleBtn" type="button" aria-label="Toggle Sidebar">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+                <button class="btn btn-sm btn-outline-secondary flex-shrink-0" id="sidebarToggleBtn" type="button" aria-label="Toggle Sidebar">
                     <i data-lucide="menu" width="18"></i>
                 </button>
-                <h1 class="h5 mb-0 fw-semibold"><?= e($title ?? 'InvoiceFlow AI') ?></h1>
+                <h1 class="h6 h5-md mb-0 fw-semibold text-truncate"><?= e($title ?? 'Invoice Automation') ?></h1>
             </div>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
                 <button class="btn btn-sm btn-outline-secondary" id="themeToggleBtn" type="button" title="Toggle Light/Dark Mode">
                     <i data-lucide="sun-moon" width="17"></i>
                 </button>
