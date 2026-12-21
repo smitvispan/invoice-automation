@@ -60,8 +60,10 @@ class InstallController
             $pdo->exec("USE `{$safeDb}`");
 
             $schema = file_get_contents(DB_PATH . '/migrations/001_create_schema.sql');
+            $waSchema = file_get_contents(DB_PATH . '/migrations/002_add_whatsapp.sql');
             $seed = file_get_contents(DB_PATH . '/seeders/001_seed_defaults.sql');
             $pdo->exec($schema);
+            $pdo->exec($waSchema);
             $pdo->exec($seed);
 
             $hash = password_hash($adminPass, PASSWORD_DEFAULT);
