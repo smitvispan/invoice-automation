@@ -23,15 +23,15 @@ services:
       - key: DB_CONNECTION
         value: mysql
       - key: DB_HOST
-        sync: false
+        value: 127.0.0.1
       - key: DB_PORT
         value: "3306"
       - key: DB_DATABASE
         value: invoiceflow_ai
       - key: DB_USERNAME
-        sync: false
+        value: root
       - key: DB_PASSWORD
-        sync: false
+        value: ""
       - key: SESSION_SECURE
         value: "true"
       - key: AUTOMATION_ENABLED
