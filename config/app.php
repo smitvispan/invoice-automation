@@ -39,14 +39,24 @@ if (!function_exists('e')) {
 if (!function_exists('base_url')) {
     function base_url(string $path = ''): string
     {
+        $host = $_SERVER['HTTP_HOST'] ?? '';
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+        $scheme = $isHttps ? 'https' : 'http';
+
+        // On Render or when current host is set, prefer current origin if APP_URL mismatches host
         $configured = rtrim((string)Env::get('APP_URL', ''), '/');
+        if ($configured !== '' && ($host === '' || str_contains($configured, $host))) {
+            return $configured . ($path !== '' ? '/' . ltrim($path, '/') : '');
+        }
+        if ($host !== '' && !str_contains($host, 'localhost') && !str_contains($host, '127.0.0.1')) {
+            return $scheme . '://' . $host . ($path !== '' ? '/' . ltrim($path, '/') : '');
+        }
         if ($configured !== '') {
             return $configured . ($path !== '' ? '/' . ltrim($path, '/') : '');
         }
-        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-        $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
         $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
-        return $scheme . '://' . $host . $scriptDir . ($path !== '' ? '/' . ltrim($path, '/') : '');
+        return $scheme . '://' . ($host ?: 'localhost') . $scriptDir . ($path !== '' ? '/' . ltrim($path, '/') : '');
     }
 }
 
