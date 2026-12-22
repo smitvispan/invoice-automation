@@ -28,6 +28,14 @@ $docTitle = match ($invoice['invoice_type']) {
         margin: 0;
         padding: 0;
     }
+    @media screen {
+        body {
+            padding: 36px 42px;
+            background: #ffffff;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+    }
     table { width: 100%; border-collapse: collapse; }
     .text-right { text-align: right; }
     .text-center { text-align: center; }
@@ -123,7 +131,7 @@ $docTitle = match ($invoice['invoice_type']) {
                 $logoMime = mime_content_type($logoAbs) ?: 'image/png';
                 $logoData = 'data:' . $logoMime . ';base64,' . base64_encode((string)file_get_contents($logoAbs));
             ?>
-                <img src="<?= $logoData ?>" style="max-height:115px; max-width:280px;">
+                <img src="<?= $logoData ?>" style="max-height:90px; max-width:240px; height:auto;">
             <?php else: ?>
                 <div style="font-size:18pt; font-weight:bold; color:<?= inv_esc($invoice['comp_brand_color'] ?: '#1e3a8a') ?>;">
                     <?= inv_esc($invoice['comp_trade_name'] ?: $compName) ?>
@@ -223,19 +231,24 @@ $docTitle = match ($invoice['invoice_type']) {
                     <td class="text-right">-<?= inv_money($invoice['discount_total'], $cur) ?></td>
                 </tr>
                 <?php endif; ?>
+                <?php
+                $firstGst = (float)($invoice['items'][0]['gst_rate'] ?? 0);
+                $halfGst = number_format($firstGst / 2, 2);
+                $fullGst = number_format($firstGst, 2);
+                ?>
                 <?php if ((float)$invoice['cgst_amount'] > 0): ?>
                 <tr>
-                    <td class="text-right"><strong>CGST</strong></td>
+                    <td class="text-right"><strong>CGST<?= $firstGst > 0 ? " ({$halfGst}%)" : '' ?></strong></td>
                     <td class="text-right"><?= inv_money($invoice['cgst_amount'], $cur) ?></td>
                 </tr>
                 <tr>
-                    <td class="text-right"><strong>SGST</strong></td>
+                    <td class="text-right"><strong>SGST<?= $firstGst > 0 ? " ({$halfGst}%)" : '' ?></strong></td>
                     <td class="text-right"><?= inv_money($invoice['sgst_amount'], $cur) ?></td>
                 </tr>
                 <?php endif; ?>
                 <?php if ((float)$invoice['igst_amount'] > 0): ?>
                 <tr>
-                    <td class="text-right"><strong>IGST</strong></td>
+                    <td class="text-right"><strong>IGST<?= $firstGst > 0 ? " ({$fullGst}%)" : '' ?></strong></td>
                     <td class="text-right"><?= inv_money($invoice['igst_amount'], $cur) ?></td>
                 </tr>
                 <?php endif; ?>
