@@ -50,8 +50,13 @@
                 <div class="col-md-6"><label class="form-label small">Email *</label><input type="email" name="email" class="form-control form-control-sm" required></div>
                 <div class="col-md-6"><label class="form-label small">Mobile</label><input type="text" name="mobile" class="form-control form-control-sm"></div>
                 <div class="col-md-4"><label class="form-label small">GSTIN</label><input type="text" name="gstin" class="form-control form-control-sm"></div>
-                <div class="col-md-4"><label class="form-label small">State</label><input type="text" name="state" class="form-control form-control-sm"></div>
-                <div class="col-md-4"><label class="form-label small">State Code</label><input type="text" name="state_code" class="form-control form-control-sm"></div>
+                <div class="col-md-4">
+                    <label class="form-label small">State</label>
+                    <select name="state" class="form-select form-select-sm if-state-select" data-code-target="#addClientStateCode">
+                        <?= \App\Helpers\IndiaStates::renderOptions() ?>
+                    </select>
+                </div>
+                <div class="col-md-4"><label class="form-label small">State Code</label><input type="text" name="state_code" id="addClientStateCode" class="form-control form-control-sm" readonly></div>
                 <div class="col-12"><label class="form-label small">Billing Address</label><input type="text" name="billing_address" class="form-control form-control-sm"></div>
                 <div class="col-md-6"><label class="form-label small">Payment Terms (Days)</label><input type="number" name="payment_terms_days" class="form-control form-control-sm" value="15"></div>
                 <div class="col-md-6"><label class="form-label small">Client Code</label><input type="text" name="client_code" class="form-control form-control-sm"></div>

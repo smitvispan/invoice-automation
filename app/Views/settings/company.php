@@ -13,8 +13,13 @@
             <div class="col-md-6"><label class="form-label small">Address Line 1 *</label><input type="text" name="address_line1" class="form-control form-control-sm" value="<?= e($company['address_line1'] ?? '') ?>" required></div>
             <div class="col-md-6"><label class="form-label small">Address Line 2</label><input type="text" name="address_line2" class="form-control form-control-sm" value="<?= e($company['address_line2'] ?? '') ?>"></div>
             <div class="col-md-3"><label class="form-label small">City *</label><input type="text" name="city" class="form-control form-control-sm" value="<?= e($company['city'] ?? '') ?>" required></div>
-            <div class="col-md-3"><label class="form-label small">State *</label><input type="text" name="state" class="form-control form-control-sm" value="<?= e($company['state'] ?? '') ?>" required></div>
-            <div class="col-md-2"><label class="form-label small">State Code *</label><input type="text" name="state_code" class="form-control form-control-sm" value="<?= e($company['state_code'] ?? '') ?>" required></div>
+            <div class="col-md-3">
+                <label class="form-label small">State *</label>
+                <select name="state" class="form-select form-select-sm if-state-select" data-code-target="#companyStateCode" required>
+                    <?= \App\Helpers\IndiaStates::renderOptions($company['state'] ?? '') ?>
+                </select>
+            </div>
+            <div class="col-md-2"><label class="form-label small">State Code *</label><input type="text" name="state_code" id="companyStateCode" class="form-control form-control-sm" value="<?= e($company['state_code'] ?? '') ?>" readonly required></div>
             <div class="col-md-2"><label class="form-label small">Postal Code *</label><input type="text" name="postal_code" class="form-control form-control-sm" value="<?= e($company['postal_code'] ?? '') ?>" required></div>
             <div class="col-md-2"><label class="form-label small">Country</label><input type="text" name="country" class="form-control form-control-sm" value="<?= e($company['country'] ?? 'India') ?>"></div>
             <div class="col-md-3"><label class="form-label small">GSTIN</label><input type="text" name="gstin" class="form-control form-control-sm" value="<?= e($company['gstin'] ?? '') ?>"></div>

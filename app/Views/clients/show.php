@@ -25,8 +25,13 @@
                     <div class="col-6"><label class="form-label small">Email</label><input type="email" name="email" class="form-control form-control-sm" value="<?= e($client['email']) ?>" required></div>
                     <div class="col-6"><label class="form-label small">Mobile</label><input type="text" name="mobile" class="form-control form-control-sm" value="<?= e($client['mobile']) ?>"></div>
                     <div class="col-4"><label class="form-label small">GSTIN</label><input type="text" name="gstin" class="form-control form-control-sm" value="<?= e($client['gstin']) ?>"></div>
-                    <div class="col-4"><label class="form-label small">State</label><input type="text" name="state" class="form-control form-control-sm" value="<?= e($client['state']) ?>"></div>
-                    <div class="col-4"><label class="form-label small">State Code</label><input type="text" name="state_code" class="form-control form-control-sm" value="<?= e($client['state_code']) ?>"></div>
+                    <div class="col-4">
+                        <label class="form-label small">State</label>
+                        <select name="state" class="form-select form-select-sm if-state-select" data-code-target="#editClientStateCode">
+                            <?= \App\Helpers\IndiaStates::renderOptions($client['state'] ?? '') ?>
+                        </select>
+                    </div>
+                    <div class="col-4"><label class="form-label small">State Code</label><input type="text" name="state_code" id="editClientStateCode" class="form-control form-control-sm" value="<?= e($client['state_code']) ?>" readonly></div>
                     <div class="col-6">
                         <label class="form-label small">Invoice Template</label>
                         <select name="invoice_template_id" class="form-select form-select-sm">

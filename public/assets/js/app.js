@@ -59,4 +59,30 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Searchable State Dropdown + Auto GST State Code
+    document.querySelectorAll('.if-state-select').forEach(selectEl => {
+        const codeSelector = selectEl.getAttribute('data-code-target');
+        const codeInput = codeSelector ? document.querySelector(codeSelector) : null;
+
+        const syncCode = () => {
+            if (!codeInput) return;
+            const opt = selectEl.options[selectEl.selectedIndex];
+            const code = opt ? opt.getAttribute('data-code') : '';
+            if (code) {
+                codeInput.value = code;
+            }
+        };
+
+        selectEl.addEventListener('change', syncCode);
+
+        if (window.TomSelect) {
+            new TomSelect(selectEl, {
+                create: false,
+                sortField: { field: 'text', direction: 'asc' },
+                placeholder: 'Search state...',
+                onChange: () => syncCode()
+            });
+        }
+    });
 });
