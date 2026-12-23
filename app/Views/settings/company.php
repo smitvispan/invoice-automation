@@ -29,14 +29,20 @@
                 <label class="form-label small">Company Logo (PNG/JPG)</label>
                 <input type="file" name="logo" class="form-control form-control-sm" accept=".png,.jpg,.jpeg,.webp">
                 <?php if (!empty($company['logo_path'])): ?>
-                    <div class="mt-1"><img src="<?= e(base_url('settings/company/asset/logo')) ?>" alt="Logo" style="max-height:36px;" class="border rounded p-1 bg-white"></div>
+                    <div class="mt-1 d-flex align-items-center gap-2">
+                        <img src="<?= e(base_url('settings/company/asset/logo')) ?>" alt="Logo" style="max-height:36px;" class="border rounded p-1 bg-white">
+                        <label class="small text-danger mb-0"><input type="checkbox" name="remove_logo" value="1"> Remove</label>
+                    </div>
                 <?php endif; ?>
             </div>
             <div class="col-md-3">
                 <label class="form-label small">Authorized Signature (PNG/JPG)</label>
                 <input type="file" name="signature" class="form-control form-control-sm" accept=".png,.jpg,.jpeg,.webp">
                 <?php if (!empty($company['signature_path'])): ?>
-                    <div class="mt-1"><img src="<?= e(base_url('settings/company/asset/signature')) ?>" alt="Signature" style="max-height:36px;" class="border rounded p-1 bg-white"></div>
+                    <div class="mt-1 d-flex align-items-center gap-2">
+                        <img src="<?= e(base_url('settings/company/asset/signature')) ?>" alt="Signature" style="max-height:36px;" class="border rounded p-1 bg-white">
+                        <label class="small text-danger mb-0"><input type="checkbox" name="remove_signature" value="1"> Remove</label>
+                    </div>
                 <?php endif; ?>
             </div>
             <div class="col-12"><hr class="my-1"><h3 class="h6 fw-semibold">Bank & UPI Details</h3></div>

@@ -62,6 +62,12 @@ class SettingsController
             return null;
         };
 
+        if (!empty($_POST['remove_logo'])) {
+            $logoPath = null;
+        }
+        if (!empty($_POST['remove_signature'])) {
+            $sigPath = null;
+        }
         if ($newLogo = $handleImage('logo', 'company_logo')) {
             $logoPath = $newLogo;
         }
